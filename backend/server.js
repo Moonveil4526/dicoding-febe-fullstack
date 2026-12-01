@@ -35,12 +35,16 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.listen(port, async () => {
-  try {
-    await pool.query("SELECT 1");
-    console.log("Koneksi ke database MySQL berhasil.");
-    console.log(`Server berjalan di http://localhost:${port}`);
-  } catch (error) {
-    console.error("Gagal koneksi ke database:", error.message);
-  }
-});
+if (!process.env.VERCEL) {
+  app.listen(port, async () => {
+    try {
+      await pool.query("SELECT 1");
+      console.log("Koneksi ke database MySQL berhasil.");
+      console.log(`Server berjalan di http://localhost:${port}`);
+    } catch (error) {
+      console.error("Gagal koneksi ke database:", error.message);
+    }
+  });
+}
+
+module.exports = app;
