@@ -1,0 +1,15 @@
+{
+  "name": "learning-app-fullstack",
+  "version": "1.0.0",
+  "description": "Learning Management System - Fullstack (Frontend + Backend API)",
+  "main": "backend/server.js",
+  "scripts": {
+    "install:backend": "npm --prefix backend install",
+    "postinstall": "npm --prefix backend install",
+    "start": "node backend/server.js",
+    "dev": "npm --prefix backend run dev"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

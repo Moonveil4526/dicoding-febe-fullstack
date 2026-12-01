@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Lerno</title>
+    <link rel="stylesheet" href="styles/loginregister.css" />
+    <script src="script/user-data-api.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="left">
+        <div class="text-box">
+          <h2>Selamat Datang Kembali!</h2>
+          <p>Masuk untuk melanjutkan perjalananmu bersama kami.</p>
+        </div>
+      </div>
+
+      <div class="right">
+        <h3>Login</h3>
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            required
+            placeholder="your@email.com"
+          />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            required
+            placeholder="••••••••"
+          />
+
+          <button type="submit" id="loginBtn">Login</button>
+
+          <p class="bottom-text">
+            Belum memiliki akun? <a href="register.html">Register</a>
+          </p>
+        </form>
+
+        <div id="message" class="message hidden"></div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value.trim();
+          const messageDiv = document.getElementById("message");
+          const loginBtn = document.getElementById("loginBtn");
+
+          if (!email || !password) {
+            messageDiv.className = "message error";
+            messageDiv.textContent = "Email dan password tidak boleh kosong!";
+            return;
+          }
+
+          loginBtn.disabled = true;
+          loginBtn.textContent = "Loading...";
+
+          try {
+            const response = await fetch("/api/login", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ email, password }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              localStorage.setItem("token", data.token);
+              localStorage.setItem("userId", data.userId);
+              localStorage.setItem("userName", data.name);
+              localStorage.setItem("userEmail", data.email);
+              localStorage.setItem("userPhone", data.phone || "");
+
+              // Initialize user data in database (will auto-create if not exists)
+              try {
+                await Promise.all([
+                  window.getUserProgress(false), // false = skip cache, force API call
+                  window.getUserSettings(false),
+                ]);
+                console.log("User data initialized in database");
+              } catch (error) {
+                console.error("Error initializing user data:", error);
+              }
+
+              messageDiv.className = "message success";
+              messageDiv.textContent = "Login berhasil! Mengalihkan...";
+
+              setTimeout(() => {
+                window.location.href = "./overview/dashboard.html";
+              }, 1000);
+            } else {
+              messageDiv.className = "message error";
+              messageDiv.textContent = data.message || "Login gagal";
+              loginBtn.disabled = false;
+              loginBtn.textContent = "Login";
+            }
+          } catch (error) {
+            messageDiv.className = "message error";
+            messageDiv.textContent = "Error: " + error.message;
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Login";
+          }
+        });
+    </script>
+  </body>
+</html>

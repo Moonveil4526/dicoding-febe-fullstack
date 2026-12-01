@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Kelas - Lerno</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <div class="max-w-4xl mx-auto p-4 md:p-6">
+    
+    <a href="../overview/my_course.html" class="inline-flex items-center text-slate-600 hover:text-slate-900 mb-6 transition">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Kembali ke Kursus Saya
+    </a>
+
+    <!-- Streak Popup akan muncul otomatis -->
+
+    <header class="bg-white rounded-xl p-4 md:p-8 shadow-sm border border-gray-200 mb-6 md:mb-8 flex flex-col md:flex-row gap-4 md:gap-8 items-start">
+      <div class="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-gray-50 rounded-2xl border border-gray-200 flex items-center justify-center p-3 md:p-4">
+        <img id="courseIcon" src="" alt="Course Icon" class="w-full h-full object-contain opacity-50"> 
+      </div>
+      
+      <div class="flex-1 min-w-0">
+        <h1 id="courseTitle" class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 mb-2 md:mb-3">
+          Memuat Judul... </h1>
+        
+        <span id="courseLevel" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gray-200 text-gray-600 mb-3 md:mb-4">
+          Loading...
+        </span>
+
+        <div id="courseDescription" class="text-gray-600 leading-relaxed text-sm break-words">
+          Sedang mengambil data dari server...
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="text-lg md:text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+        Materi Pembelajaran
+      </h2>
+
+      <div id="moduleContainer" class="space-y-4">
+        <div class="animate-pulse flex space-x-4 p-4 border rounded-lg bg-white">
+          <div class="rounded-full bg-gray-200 h-10 w-10"></div>
+          <div class="flex-1 space-y-4 py-1">
+            <div class="h-4 bg-gray-200 rounded w-3/4"></div>
+            <div class="space-y-2">
+              <div class="h-4 bg-gray-200 rounded"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="../script/user-data-api.js"></script>
+  <script src="../script/learning-time-tracker.js"></script>
+  <script src="../script/course_detail.js?v=2"></script>
+
+  <style>
+    @keyframes slide-up {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    .animate-slide-up {
+      animation: slide-up 0.3s ease-out;
+    }
+    
+    /* Responsive video/iframe in course description */
+    #courseDescription iframe {
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+    
+    #courseDescription img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    /* Responsive container for embedded content */
+    #courseDescription > * {
+      max-width: 100%;
+    }
+  </style>
+
+</body>
+</html>

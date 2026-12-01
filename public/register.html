@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Lerno</title>
+    <link rel="stylesheet" href="styles/loginregister.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="left">
+        <div class="text-box">
+          <h2>Selamat Datang di Komunitas Kami!</h2>
+          <p>Yuk, daftar dan jadi bagian dari perjalanan ini.</p>
+        </div>
+      </div>
+
+      <div class="right">
+        <h3>Register</h3>
+        <form id="registerForm">
+          <label for="fullname">Nama Lengkap</label>
+          <input
+            type="text"
+            id="fullname"
+            required
+            placeholder="Nama Lengkap Anda"
+          />
+
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            required
+            placeholder="your@email.com"
+          />
+
+          <label for="phone">Nomor Telepon</label>
+          <input
+            type="tel"
+            id="phone"
+            required
+            placeholder="08xxxxxxxxxx"
+            pattern="[0-9]{10,13}"
+            maxlength="13"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+          />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            required
+            minlength="6"
+            placeholder="••••••••"
+          />
+
+          <label for="confirmPassword">Konfirmasi Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            required
+            placeholder="••••••••"
+          />
+
+          <button type="submit" id="registerBtn">Register</button>
+
+          <p class="bottom-text">
+            Sudah memiliki akun? <a href="index.html">Login</a>
+          </p>
+        </form>
+
+        <div id="message" class="message hidden"></div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const fullname = document.getElementById("fullname").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const phone = document.getElementById("phone").value.trim();
+          const password = document.getElementById("password").value.trim();
+          const confirmPassword = document
+            .getElementById("confirmPassword")
+            .value.trim();
+          const messageDiv = document.getElementById("message");
+          const registerBtn = document.getElementById("registerBtn");
+
+          if (!fullname || !email || !phone || !password || !confirmPassword) {
+            messageDiv.className = "message error";
+            messageDiv.textContent = "Semua kolom harus diisi!";
+            return;
+          }
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            messageDiv.className = "message error";
+            messageDiv.textContent = "Format email tidak valid!";
+            return;
+          }
+
+          const phoneRegex = /^[0-9]{10,13}$/;
+          if (!phoneRegex.test(phone)) {
+            messageDiv.className = "message error";
+            messageDiv.textContent = "Nomor telepon harus 10-13 digit angka!";
+            return;
+          }
+
+          if (password.length < 6) {
+            messageDiv.className = "message error";
+            messageDiv.textContent = "Password minimal 6 karakter!";
+            return;
+          }
+
+          if (password !== confirmPassword) {
+            messageDiv.className = "message error";
+            messageDiv.textContent =
+              "Password dan konfirmasi password tidak cocok!";
+            return;
+          }
+
+          registerBtn.disabled = true;
+          registerBtn.textContent = "Loading...";
+
+          try {
+            const response = await fetch("/api/register", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ name: fullname, email, phone, password }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              messageDiv.className = "message success";
+              messageDiv.textContent =
+                "Pendaftaran berhasil! Mengalihkan ke halaman login...";
+
+              setTimeout(() => {
+                window.location.href = "index.html";
+              }, 1500);
+            } else {
+              messageDiv.className = "message error";
+              messageDiv.textContent = data.message || "Pendaftaran gagal";
+              registerBtn.disabled = false;
+              registerBtn.textContent = "Register";
+            }
+          } catch (error) {
+            messageDiv.className = "message error";
+            messageDiv.textContent = "Error: " + error.message;
+            registerBtn.disabled = false;
+            registerBtn.textContent = "Register";
+          }
+        });
+    </script>
+  </body>
+</html>

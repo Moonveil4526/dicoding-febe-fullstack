@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lerno</title>
+    <link rel="icon" type="image/x-icon" href="../assets/logo.png" />
+  </head>
+
+  <body class="bg-gray-50 text-gray-800 h-screen">
+    <div class="flex h-screen overflow-hidden">
+      <aside
+        class="sidebar w-60 bg-white border-r border-gray-300 p-6 flex flex-col sticky top-0 h-screen overflow-auto"
+      >
+        <figure class="logo mb-8 text-center">
+          <img src="../assets/bg ori.png" alt="logo" class="mx-auto w-24" />
+        </figure>
+
+        <nav class="flex flex-col h-full" aria-label="Sidebar Navigation">
+          <header class="menu-section mb-10 mt-6">
+            <h2
+              class="menu-title text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3"
+            >
+              OVERVIEW
+            </h2>
+
+            <a
+              href="../overview/dashboard.html"
+              class="menu-item flex items-center px-3 py-2 text-slate-700 hover:bg-slate-50 rounded transition"
+            >
+              <svg
+                class="w-4 h-4 mr-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                />
+              </svg>
+              Dashboard
+            </a>
+
+            <a
+              href="../overview/history_daily.html"
+              class="menu-item flex items-center px-3 py-2 text-slate-700 hover:bg-slate-50 rounded transition"
+            >
+              <svg
+                class="w-4 h-4 mr-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+              History Daily
+            </a>
+
+            <a
+              href="../overview/my_course.html"
+              class="menu-item flex items-center px-3 py-2 rounded bg-slate-800 text-white font-medium"
+            >
+              <svg
+                class="w-4 h-4 mr-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                />
+              </svg>
+              My Course
+            </a>
+          </header>
+
+          <footer class="menu-section mt-auto pt-10">
+            <h2
+              class="menu-title text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3"
+            >
+              SETTINGS
+            </h2>
+
+            <a
+              href="../overview/settings.html"
+              class="menu-item flex items-center px-3 py-2 text-slate-700 hover:bg-slate-50 rounded transition"
+            >
+              <svg
+                class="w-4 h-4 mr-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296 .07 2.572-1.065z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              Settings
+            </a>
+
+            <button
+              onclick="handleLogout()"
+              class="menu-item flex items-center px-3 py-2 text-red-600 hover:bg-red-50 rounded mt-2 transition"
+            >
+              <svg
+                class="w-4 h-4 mr-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                />
+              </svg>
+              Logout
+            </button>
+          </footer>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-6 overflow-y-auto">
+        <header
+          class="header bg-white rounded-lg px-4 py-4 mb-6 flex items-center justify-between rounded-md border border-gray-300"
+        >
+          <div
+            class="header-left flex items-center gap-3 text-slate-600 text-base"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              />
+            </svg>
+            <h1>My Course</h1>
+          </div>
+
+          <div
+            class="flex items-center gap-3 bg-white px-3 py-2 rounded-md border border-gray-300 text-sm"
+          >
+            <img
+              data-user-avatar
+              src=""
+              alt="User"
+              class="w-8 h-8 rounded-full object-cover border-2 border-slate-700"
+            />
+            <span id="userBadge" class="text-sm font-medium">User</span>
+          </div>
+        </header>
+
+        <section id="courseGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="col-span-1 lg:col-span-2 text-center py-10 text-gray-500">
+            Sedang memuat data...
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../script/profile-loader.js" defer></script>
+    <script>
+      // Load user name from localStorage
+      document.addEventListener("DOMContentLoaded", () => {
+        const userName = localStorage.getItem("userName") || "User";
+        const userBadge = document.getElementById("userBadge");
+        if (userBadge) {
+          userBadge.textContent = userName;
+        }
+      });
+    </script>
+    <script src="../script/my_course.js?v=123"></script>
+  </body>
+</html>
